@@ -20,7 +20,7 @@ import { setting } from "@/lib/settings";
 import { asset } from "@/lib/url";
 import { CurrentProjectsToast } from "./_home/CurrentProjectsToast";
 import { FallbackImg } from "./_home/FallbackImg";
-import { HeroVideo } from "./_home/HeroVideo";
+import { HeroBackground } from "./_home/HeroBackground";
 import "./_home/home.css";
 
 // Cached for a minute, then rebuilt with the latest settings and content.
@@ -96,8 +96,8 @@ export default async function HomePage() {
       <div className="qp-home">
         {/* SECTION 1 — HERO (no search widget — brief: headline, sub-line, two buttons only) */}
         <section className="qp-hero">
-          {/* Hero video background — autoplay, loop, muted (required for autoplay), no controls */}
-          <HeroVideo />
+          {/* Hero backdrop: a still photograph (the old autoplaying video was 2.7 MB and heavy on phones) */}
+          <HeroBackground />
           <Compass />
           <div className="qp-container qp-hero-inner">
             <div className="qp-hero-text">

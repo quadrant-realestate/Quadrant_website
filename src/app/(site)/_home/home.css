@@ -408,9 +408,10 @@
     /* The theme sets overflow-x: hidden on both <html> and <body>, which turns <body> into its own scroll
        container and stops position: sticky from working. clip still blocks sideways scrolling. */
     body.qp-home-page { overflow-x: clip; overflow-y: visible; }
+    .qp-gallery-rail { display: flex; gap: 28px; width: max-content; position: relative; }
+    .qp-gallery--pinned .qp-gallery-rail { will-change: transform; backface-visibility: hidden; }
     .qp-gallery-track {
-        display: flex;
-        gap: 28px;
+        display: block;
         overflow-x: auto;
         overflow-y: hidden;
         scroll-snap-type: x mandatory;
@@ -447,12 +448,13 @@
        cards across one by one. Cards are shorter so the whole gallery fits on one screen. */
     .qp-gallery--pinned .qp-hscroll-sticky { position: sticky; top: 92px; }
     .qp-gallery--pinned .qp-gallery-track { overflow: hidden; scroll-snap-type: none; cursor: default; touch-action: pan-y; padding-bottom: 24px; margin-bottom: -14px; }
-    .qp-gallery--pinned .qp-gallery-track .qp-listing-img { height: clamp(190px, 36vh, 360px); }
+    /* svh, not vh: on a phone vh changes whenever the address bar slides away, which resized the cards mid-scroll */
+    .qp-gallery--pinned .qp-gallery-track .qp-listing-img { height: clamp(190px, 36vh, 360px); height: clamp(190px, 36svh, 360px); }
     .qp-gallery--pinned .qp-gallery-track .qp-listing-body { padding: 18px 22px 20px; }
     .qp-gallery--pinned .qp-gallery-controls { margin-top: 22px; }
     @media (max-width: 767px) {
         .qp-gallery--pinned .qp-hscroll-sticky { top: 84px; }
-        .qp-gallery--pinned .qp-gallery-track .qp-listing-img { height: clamp(150px, 25vh, 230px); }
+        .qp-gallery--pinned .qp-gallery-track .qp-listing-img { height: clamp(150px, 25vh, 230px); height: clamp(150px, 25svh, 230px); }
         .qp-gallery--pinned .qp-gallery-controls { margin-top: 14px; }
         /* Keep the pinned card short enough that the counter and arrows stay clear of the contact pill */
         .qp-gallery--pinned .qp-gallery-track .qp-listing-body .qp-developer { display: none; }
@@ -479,7 +481,8 @@
     .qp-gallery-arrows button:hover:not(:disabled) { background: var(--qp-gold); border-color: var(--qp-gold); }
     .qp-gallery-arrows button:disabled { opacity: .35; cursor: default; }
     @media (max-width: 767px) {
-        .qp-gallery-track { gap: 18px; padding-bottom: 36px; }
+        .qp-gallery-rail { gap: 18px; }
+        .qp-gallery-track { padding-bottom: 36px; }
         .qp-gallery-track .qp-listing-card { flex-basis: 78vw; }
         .qp-gallery-controls { gap: 16px; margin-top: 30px; }
         .qp-gallery-arrows button { width: 44px; height: 44px; }

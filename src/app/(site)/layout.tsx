@@ -74,7 +74,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
         <link href="/public/assets/css/owl.carousel.min.css" rel="stylesheet" />
         <link href="/public/assets/css/owl.theme.default.css" rel="stylesheet" />
-        <link href="/public/assets/css/lightgallery.css" rel="stylesheet" />
         <link href="/public/assets/css/common1931.css?v=1" rel="stylesheet" />
         <link href="/public/assets/css/responsivec8ac.css?ver2.1" rel="stylesheet" />
 

@@ -18,8 +18,14 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // Browsers keep images, video and fonts for a week instead of re-checking them on every visit.
-        source: "/public/:file(.*\\.(?:png|jpe?g|jfif|webp|avif|gif|svg|ico|mp4|webm|woff2?|ttf|otf))",
+        // Uploaded files get a unique timestamped name, so a changed image is always a new URL: keep them for a year.
+        source: "/public/uploads/:file(.*)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        // Browsers keep images, video, fonts, stylesheets and scripts for a week instead of re-checking them on every
+        // visit. The stylesheets were being re-validated on each page view, which delayed first paint.
+        source: "/public/:file(.*\\.(?:png|jpe?g|jfif|webp|avif|gif|svg|ico|mp4|webm|woff2?|ttf|otf|css|js))",
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
       },
     ];
