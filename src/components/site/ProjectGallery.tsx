@@ -135,7 +135,10 @@ export function ProjectGallery({ children, label }: { children: React.ReactNode;
       const contentWidth = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const max = railEl.offsetWidth - contentWidth;
       const cards = Array.from(railEl.children) as HTMLElement[];
-      if (reduce || cards.length === 0 || max <= 4) {
+      // Touch screens scroll the page on the browser's own thread, so a script-driven pinned rail always lags a
+      // frame behind it and visibly shakes. Phones and tablets get the native swipe row instead.
+      const touch = window.matchMedia("(pointer: coarse)").matches;
+      if (reduce || touch || cards.length === 0 || max <= 4) {
         pinnedRef.current = false;
         setPinned(false);
         outerEl.style.height = "";
