@@ -561,3 +561,27 @@
 
     /* No stranded last words in paragraphs */
     .qp-home p { text-wrap: pretty; }
+
+/* Phones: the browser slides the rail itself as the page scrolls, so it can't lag behind the scroll and shake.
+   ProjectGallery.tsx sets --qp-max (how far the rail travels) and --qp-from / --qp-to (the scroll range, in px). */
+@keyframes qp-rail { to { transform: translate3d(calc(var(--qp-max) * -1), 0, 0); } }
+@supports (animation-timeline: scroll()) {
+    .qp-gallery--css .qp-gallery-rail {
+        animation: qp-rail linear both;
+        animation-timeline: scroll(root block);
+        animation-range: var(--qp-from) var(--qp-to);
+    }
+}
+
+/* Smooth sideways motion: every card is its own painted layer, with no per-frame hover work while it slides. */
+.qp-gallery--pinned .qp-gallery-track .qp-listing-card {
+    contain: layout paint;
+    transform: translateZ(0);
+    transition: none;
+}
+.qp-gallery--pinned .qp-gallery-track .qp-listing-img img { transition: none; filter: none; }
+.qp-gallery--css .qp-gallery-rail { will-change: transform; }
+@media (hover: none) {
+    .qp-gallery-track .qp-listing-card:hover { transform: none; box-shadow: none; }
+    .qp-gallery-track .qp-listing-card:hover .qp-listing-img img { transform: none; }
+}

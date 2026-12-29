@@ -40,6 +40,8 @@ export function ProjectGallery({ children, label }: { children: React.ReactNode;
   const geo = useRef({ positions: [0], cardAt: [1], steps: 0, stepPx: STEP_MIN, outerTop: 0, stickyTop: 0 });
   const pinnedRef = useRef(false);
   const [pinned, setPinned] = useState(false);
+  const [cssDriven, setCssDriven] = useState(false);
+  const cssRef = useRef(false);
   const [dragging, setDragging] = useState(false);
   const [nav, setNav] = useState<Nav>(INITIAL_NAV);
 
@@ -126,7 +128,7 @@ export function ProjectGallery({ children, label }: { children: React.ReactNode;
         atStart: p < 0.001,
         atEnd: p > 0.999,
       });
-      if (!raf) raf = requestAnimationFrame(tick);
+      if (!cssRef.current && !raf) raf = requestAnimationFrame(tick);
     };
 
     /** Work out the card positions and how tall the section must be to scroll through them. */
@@ -135,12 +137,19 @@ export function ProjectGallery({ children, label }: { children: React.ReactNode;
       const contentWidth = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const max = railEl.offsetWidth - contentWidth;
       const cards = Array.from(railEl.children) as HTMLElement[];
-      // Touch screens scroll the page on the browser's own thread, so a script-driven pinned rail always lags a
-      // frame behind it and visibly shakes. Phones and tablets get the native swipe row instead.
+      // Touch screens scroll the page on the browser's own thread, so a script-driven rail lags a frame behind it
+      // and shakes. There the browser slides the rail itself (a scroll-linked CSS animation, see home.css); a phone
+      // whose browser can't do that gets the native swipe row instead.
       const touch = window.matchMedia("(pointer: coarse)").matches;
-      if (reduce || touch || cards.length === 0 || max <= 4) {
+      const css = touch && typeof CSS !== "undefined" && CSS.supports("animation-timeline: scroll()");
+      if (reduce || (touch && !css) || cards.length === 0 || max <= 4) {
         pinnedRef.current = false;
+        cssRef.current = false;
+        setCssDriven(false);
         setPinned(false);
+        railEl.style.removeProperty("--qp-max");
+        railEl.style.removeProperty("--qp-from");
+        railEl.style.removeProperty("--qp-to");
         outerEl.style.height = "";
         railEl.style.transform = "";
         readNative();
@@ -166,6 +175,17 @@ export function ProjectGallery({ children, label }: { children: React.ReactNode;
         stickyTop: Number.parseFloat(getComputedStyle(stickyEl).top) || 0,
       };
       current = target = 0;
+      cssRef.current = css;
+      setCssDriven(css);
+      railEl.style.transform = "";
+      if (css) {
+        const from = geo.current.outerTop - geo.current.stickyTop;
+        railEl.style.setProperty("--qp-max", `${max}px`);
+        railEl.style.setProperty("--qp-from", `${from}px`);
+        railEl.style.setProperty("--qp-to", `${from + steps * stepPx}px`);
+      } else {
+        railEl.style.removeProperty("--qp-max");
+      }
       update();
     };
 
@@ -260,7 +280,7 @@ export function ProjectGallery({ children, label }: { children: React.ReactNode;
   };
 
   return (
-    <div className={`qp-gallery${pinned ? " qp-gallery--pinned" : ""}`} role="region" aria-label={label}>
+    <div className={`qp-gallery${pinned ? " qp-gallery--pinned" : ""}${cssDriven ? " qp-gallery--css" : ""}`} role="region" aria-label={label}>
       <div ref={outer} className="qp-hscroll">
         <div ref={sticky} className="qp-hscroll-sticky">
           <div

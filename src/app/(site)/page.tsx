@@ -205,13 +205,13 @@ export default async function HomePage() {
                       )}
                       {development.main_image ? (
                         <FallbackImg
-                          {...lazy()}
+                          loading="eager" decoding="async"
                           src={asset(development.main_image)}
                           alt={development.title ?? ""}
                           fallbackSrc="/public/assets/img/placeholder.jpg"
                         />
                       ) : (
-                        <img {...lazy()} src="/public/assets/img/placeholder.jpg" alt={development.title ?? ""} />
+                        <img loading="eager" decoding="async" src="/public/assets/img/placeholder.jpg" alt={development.title ?? ""} />
                       )}
                     </div>
                     <div className="qp-listing-body">
