@@ -1435,3 +1435,104 @@ body .border-btn {
 }
 body .border-btn:hover { background: #11203a; color: #fff; }
 body .light-btn { color: #11203a; }
+
+/* ===========================================================
+   PAGE HEROES: full-width photo banners on the inner pages
+   The photo sits on ::before (it settles in with a slow zoom), a navy veil and gold viewfinder corners on
+   ::after, and the text above both. Each page sets its own photo with --qp-banner-img.
+=========================================================== */
+body .qp-offplan-banner,
+body .qp-contact-banner,
+body .qp-services-banner,
+body .qp-blogs-banner,
+body .qp-about-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(320px, 42vh, 460px);
+  padding: 96px 0 84px;
+  background: #0b1d3a;
+  border-bottom: 1px solid rgba(200, 169, 101, 0.6);
+  color: #fff;
+  text-align: center;
+}
+body .qp-offplan-banner::before,
+body .qp-contact-banner::before,
+body .qp-services-banner::before,
+body .qp-blogs-banner::before,
+body .qp-about-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--qp-banner-img, none) var(--qp-banner-pos, center) / cover no-repeat;
+  animation: qp-zoom-out 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+body .qp-offplan-banner::after,
+body .qp-contact-banner::after,
+body .qp-services-banner::after,
+body .qp-blogs-banner::after,
+body .qp-about-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(#c8a965, #c8a965) 28px 28px / 26px 1px no-repeat,
+    linear-gradient(#c8a965, #c8a965) 28px 28px / 1px 26px no-repeat,
+    linear-gradient(#c8a965, #c8a965) calc(100% - 28px) 28px / 26px 1px no-repeat,
+    linear-gradient(#c8a965, #c8a965) calc(100% - 28px) 28px / 1px 26px no-repeat,
+    linear-gradient(#c8a965, #c8a965) 28px calc(100% - 28px) / 26px 1px no-repeat,
+    linear-gradient(#c8a965, #c8a965) 28px calc(100% - 28px) / 1px 26px no-repeat,
+    linear-gradient(#c8a965, #c8a965) calc(100% - 28px) calc(100% - 28px) / 26px 1px no-repeat,
+    linear-gradient(#c8a965, #c8a965) calc(100% - 28px) calc(100% - 28px) / 1px 26px no-repeat,
+    linear-gradient(180deg, rgba(11, 29, 58, 0.78) 0%, rgba(11, 29, 58, 0.52) 48%, rgba(11, 29, 58, 0.86) 100%);
+}
+body .qp-offplan-banner > *,
+body .qp-contact-banner > *,
+body .qp-services-banner > *,
+body .qp-blogs-banner > *,
+body .qp-about-banner > * { position: relative; z-index: 1; }
+
+body .qp-offplan-banner h1,
+body .qp-contact-banner h1,
+body .qp-services-banner h1,
+body .qp-blogs-banner h1,
+body .qp-about-banner h1 { color: #fff; text-shadow: 0 2px 28px rgba(11, 29, 58, 0.55); }
+body .qp-offplan-banner p,
+body .qp-contact-banner p,
+body .qp-services-banner p,
+body .qp-blogs-banner p { color: #e6ecf5; text-shadow: 0 1px 18px rgba(11, 29, 58, 0.6); }
+
+/* Blogs banner: the filter pills and search sit on the photo, so they go back to light-on-dark */
+body .qp-blogs-filters a { color: #fff; border-color: rgba(255, 255, 255, 0.5); background: rgba(11, 29, 58, 0.25); }
+body .qp-blogs-filters a:hover,
+body .qp-blogs-filters a.active { color: #11203a; background: #c8a965; border-color: #c8a965; }
+body .qp-blogs-search input { color: #fff; background: rgba(11, 29, 58, 0.35); border-color: rgba(255, 255, 255, 0.5); }
+body .qp-blogs-search input::placeholder { color: rgba(255, 255, 255, 0.75); }
+
+/* A photo for each page */
+body .qp-contact-banner { --qp-banner-img: url("/public/assets/images/quadrant-hero-dubai.jpg"); --qp-banner-pos: 62% 40%; }
+body .qp-services-banner { --qp-banner-img: url("/public/assets/images/image_173434713991.jpg"); --qp-banner-pos: center 55%; }
+body .qp-blogs-banner { --qp-banner-img: url("/public/assets/images/quadrant-hero-dubai.jpg"); --qp-banner-pos: 30% 38%; }
+body .qp-about-banner { --qp-banner-img: url("/public/assets/images/quadrant-skyline-night.jpg"); --qp-banner-pos: 30% 55%; }
+
+@media (max-width: 767px) {
+  body .qp-offplan-banner,
+  body .qp-contact-banner,
+  body .qp-services-banner,
+  body .qp-blogs-banner,
+  body .qp-about-banner { min-height: 260px; padding: 84px 0 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .qp-offplan-banner::before,
+  body .qp-contact-banner::before,
+  body .qp-services-banner::before,
+  body .qp-blogs-banner::before,
+  body .qp-about-banner::before { animation: none; }
+}

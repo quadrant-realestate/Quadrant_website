@@ -244,3 +244,6 @@
     .qp-current-1 .qp-project-img, .qp-current-2 .qp-project-img { height: 220px; }
     .qp-current-1 .qp-project-body { padding: 20px 22px 22px; }
 }
+
+/* Page hero photo */
+.qp-offplan-banner { --qp-banner-img: url("/public/assets/images/image_173434756190.jpg"); --qp-banner-pos: center 45%; }

@@ -37,3 +37,6 @@
 @media (max-width: 767px) { .qp-cmap-section { padding: 48px 0 8px; } }
 .qp-cmap-head .qp-coords { text-shadow: none; color: #8a6d2f; }
 .qp-cmap-head h2 { text-transform: none; }
+
+/* Page hero photo */
+.qp-offplan-banner { --qp-banner-img: url("/public/assets/images/sell-banner.jpg"); --qp-banner-pos: center 52%; }
