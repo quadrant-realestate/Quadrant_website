@@ -13,7 +13,7 @@ export function InterestForm({ developmentId, title, ts }: { developmentId: numb
 
   return (
     <div className="qp-pd-form-card">
-      <h3>Register Your Interest</h3>
+      <h3>Register your interest</h3>
 
       {state.success && <div className="alert alert-success">{state.success}</div>}
 

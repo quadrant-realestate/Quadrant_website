@@ -22,7 +22,7 @@ export function InterestForm({
 
   return (
     <div className="list-from">
-      <h3 className="mb-2">Register Your Interest</h3>
+      <h3 className="mb-2">Register your interest</h3>
 
       {state.success && <div className="alert alert-success">{state.success}</div>}
 

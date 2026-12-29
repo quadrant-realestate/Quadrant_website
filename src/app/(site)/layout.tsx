@@ -2,7 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { JsonLd } from "@/components/site/JsonLd";
+import { ConsentBanner } from "@/components/site/ConsentBanner";
+import { Cursor } from "@/components/site/Cursor";
 import { MetaPixel } from "@/components/site/MetaPixel";
+import { Reveal } from "@/components/site/Reveal";
 import { getSettings, pick } from "@/lib/settings";
 import { asset, siteUrl } from "@/lib/url";
 import "./site.css";
@@ -50,13 +53,20 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   };
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* First visit of a session, on the home page only: flags <html> before the first paint so the
+            logo intro (see .qp-intro in site.css) shows without a flash of the page underneath. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(location.pathname==="/"&&!sessionStorage.getItem("qp-intro")){sessionStorage.setItem("qp-intro","1");document.documentElement.className+=" qp-intro-on"}}catch(e){}`,
+          }}
+        />
         {/* Google tag (gtag.js) */}
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
         <script
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', '${GA_ID}');`,
+            __html: `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}var qpc='denied';try{if(localStorage.getItem('qp-consent')==='granted')qpc='granted'}catch(e){}gtag('consent','default',{analytics_storage:qpc,ad_storage:qpc,ad_user_data:qpc,ad_personalization:qpc});gtag('js', new Date());gtag('config', '${GA_ID}');`,
           }}
         />
 
@@ -71,17 +81,27 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
           rel="stylesheet"
         />
 
         <JsonLd data={organisation} />
       </head>
       <body>
+        <div className="qp-intro" aria-hidden="true">
+          <div className="qp-intro-mark">
+            Quadrant<span>.</span>
+          </div>
+          <div className="qp-intro-line" />
+          <div className="qp-intro-coords">25.2048° N · 55.2708° E</div>
+        </div>
         <Header siteName={s("site_name", "Quadrant Properties")} />
         {children}
         <Footer settings={settings} />
         <MetaPixel />
+        <Reveal />
+        <Cursor />
+        <ConsentBanner />
       </body>
     </html>
   );

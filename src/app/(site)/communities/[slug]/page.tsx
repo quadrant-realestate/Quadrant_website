@@ -1,5 +1,6 @@
 import Link from "@/components/site/Link";
 import { notFound } from "next/navigation";
+import { formatCoords } from "@/lib/coords";
 import { strLimit, stripTags } from "@/lib/format";
 import { getCommentedPropertyIconCount, getCommunityBySlug, getOtherCommunities } from "@/lib/queries/communities";
 import { pageMetadata } from "@/lib/seo";
@@ -65,6 +66,9 @@ export default async function CommunityShow({ params }: Props) {
             <div className="BannerBox">
               <div className="banner-heading text-center">
                 <h1>{community.name}</h1>
+                {formatCoords(community.latitude, community.longitude) && (
+                  <div className="qp-coords">{formatCoords(community.latitude, community.longitude)}</div>
+                )}
               </div>
             </div>
           </div>
@@ -142,7 +146,7 @@ export default async function CommunityShow({ params }: Props) {
             <div className="heading-pnel HeadingMiddleBorder">
               <div className="row">
                 <div className="col-lg-8 col-12">
-                  <h2 className="m-0">Explore Other Communities</h2>
+                  <h2 className="m-0">Explore other communities</h2>
                 </div>
                 <div className="col-lg-4 col-12 mobile-none">
                   <div className="head-btn">

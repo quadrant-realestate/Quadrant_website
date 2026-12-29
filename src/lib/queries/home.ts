@@ -44,11 +44,25 @@ export const PRIORITY_COMMUNITIES: [slug: string, name: string][] = [
   ["dubai-south", "Dubai South"],
 ];
 
+/**
+ * Approximate centre points, [latitude, longitude], for priority communities that have no coordinates in the admin
+ * yet, so every tile on the home page can show a pair. The admin's own values always win; delete an entry here once
+ * its community has coordinates saved there.
+ */
+export const FALLBACK_COORDS: Record<string, [number, number]> = {
+  "downtown-dubai": [25.1972, 55.2744],
+  "dubai-marina": [25.08, 55.14],
+  "palm-jebel-ali": [24.97, 54.98],
+};
+
 /** Section 5: slug + image of the priority communities that exist in the database. */
-export function getPriorityCommunityRecords(): Promise<{ slug: string; image: string | null }[]> {
+export function getPriorityCommunityRecords(): Promise<
+  { slug: string; image: string | null; latitude: string | null; longitude: string | null }[]
+> {
   const slugs = PRIORITY_COMMUNITIES.map(([slug]) => slug);
-  return query<{ slug: string; image: string | null }>(
-    `SELECT slug, image FROM communities WHERE slug IN (${slugs.map(() => "?").join(", ")})`,
+  return query<{ slug: string; image: string | null; latitude: string | null; longitude: string | null }>(
+    `SELECT slug, image, CAST(latitude AS CHAR) AS latitude, CAST(longitude AS CHAR) AS longitude
+       FROM communities WHERE slug IN (${slugs.map(() => "?").join(", ")})`,
     slugs,
   );
 }

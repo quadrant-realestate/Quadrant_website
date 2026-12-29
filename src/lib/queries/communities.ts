@@ -67,6 +67,25 @@ export async function getCommentedPropertyIconCount(communityId: number): Promis
   );
 }
 
+export type CommunityMapPoint = {
+  name: string;
+  slug: string;
+  image: string | null;
+  /** DECIMAL as text; the map parses and validates them. */
+  latitude: string | null;
+  longitude: string | null;
+};
+
+/** Every active community that has map coordinates, in the same order as the list page. */
+export function getCommunityMapPoints(): Promise<CommunityMapPoint[]> {
+  return query<CommunityMapPoint>(
+    `SELECT name, slug, image, CAST(latitude AS CHAR) AS latitude, CAST(longitude AS CHAR) AS longitude
+       FROM communities
+      WHERE is_active = 1 AND latitude IS NOT NULL AND longitude IS NOT NULL
+      ORDER BY sort_order ASC, name ASC`,
+  );
+}
+
 export type OtherCommunity ={ id: number; name: string; slug: string; image: string | null };
 
 /** "Explore Other Communities" — 8 active communities except the current one. */

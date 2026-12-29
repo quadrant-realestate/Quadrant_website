@@ -1,6 +1,7 @@
 import Link from "@/components/site/Link";
 import { Pagination } from "@/components/site/Pagination";
-import { getCommunitiesPage } from "@/lib/queries/communities";
+import { CommunityMap, type MapCommunity } from "@/components/site/CommunityMap";
+import { getCommunitiesPage, getCommunityMapPoints } from "@/lib/queries/communities";
 import { pageMetadata } from "@/lib/seo";
 import { getSettings, pick } from "@/lib/settings";
 import { asset } from "@/lib/url";
@@ -31,6 +32,17 @@ export default async function CommunitiesIndex({ searchParams }: Props) {
   const req = requestInput(await searchParams);
   const communities = await getCommunitiesPage(req.search, pageNumber(req.page));
 
+  // The chart is shown on the first page of the full list, not on search results or later pages.
+  const showMap = !truthy(req.search) && pageNumber(req.page) === 1;
+  const mapPoints: MapCommunity[] = showMap
+    ? (await getCommunityMapPoints()).flatMap((c) => {
+        const lat = Number(c.latitude);
+        const lng = Number(c.longitude);
+        const valid = Number.isFinite(lat) && Number.isFinite(lng) && !(lat === 0 && lng === 0);
+        return valid ? [{ name: c.name, slug: c.slug, image: truthy(c.image) ? asset(c.image) : null, lat, lng }] : [];
+      })
+    : [];
+
   return (
     <>
       {/* PAGE HERO */}
@@ -39,6 +51,20 @@ export default async function CommunitiesIndex({ searchParams }: Props) {
           <h1>Communities</h1>
         </div>
       </section>
+
+      {/* MAP: where each community sits, by latitude and longitude */}
+      {mapPoints.length >= 2 && (
+        <section className="qp-cmap-section" id="map">
+          <div className="container">
+            <div className="qp-cmap-head">
+              <div className="qp-coords qp-coords--left">The chart</div>
+              <h2>Dubai, community by community</h2>
+              <p>Every community we advise on, placed by its coordinates. Choose a pin to see where you would stand.</p>
+            </div>
+            <CommunityMap communities={mapPoints} />
+          </div>
+        </section>
+      )}
 
       {/* BREADCRUMB */}
       <section className="breadcrumb-sec">

@@ -10,8 +10,19 @@ const config = {
   useCdn: process.env.SANITY_USE_CDN !== "false",
 };
 
-/** Run a GROQ query and return its result, or `fallback` if Sanity can't be reached. */
-export async function sanityQuery<T>(groq: string, params: Record<string, unknown>, fallback: T): Promise<T> {
+/**
+ * Run a GROQ query and return its result, or `fallback` if Sanity can't be reached.
+ *
+ * With `strict`, a failed request throws instead. Use it where the fallback would be read as "this page does not
+ * exist": a published page would then 404 (and be cached as a 404) just because Sanity was briefly slow, while a
+ * thrown error leaves the last good version of the page in place.
+ */
+export async function sanityQuery<T>(
+  groq: string,
+  params: Record<string, unknown>,
+  fallback: T,
+  options: { strict?: boolean } = {},
+): Promise<T> {
   const host = config.useCdn ? "apicdn.sanity.io" : "api.sanity.io";
   const url = new URL(`https://${config.projectId}.${host}/v${config.apiVersion}/data/query/${config.dataset}`);
   url.searchParams.set("query", groq);
@@ -24,12 +35,15 @@ export async function sanityQuery<T>(groq: string, params: Record<string, unknow
       next: { revalidate: 60 },
     });
     if (!res.ok) {
-      console.warn("Sanity query failed", res.status, await res.text());
+      const body = await res.text();
+      console.warn("Sanity query failed", res.status, body);
+      if (options.strict) throw new Error(`Sanity query failed (${res.status})`);
       return fallback;
     }
     const json = (await res.json()) as { result?: T | null };
     return json.result ?? fallback;
   } catch (error) {
+    if (options.strict) throw error;
     console.warn("Sanity unreachable:", error);
     return fallback;
   }

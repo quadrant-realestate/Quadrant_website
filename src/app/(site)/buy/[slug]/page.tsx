@@ -1,6 +1,7 @@
 import Link from "@/components/site/Link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/site/JsonLd";
+import { formatCoords } from "@/lib/coords";
 import { escapeHtml, numberFormat, strLimit, stripTags } from "@/lib/format";
 import {
   getDevelopmentAmenities,
@@ -174,6 +175,11 @@ export default async function DevelopmentShow({ params }: Props) {
               <span className="qp-pd-status-tag">{STATUS_LABELS[development.status] ?? "New Launch"}</span>
             )}
             <h1>{development.title}</h1>
+            {formatCoords(development.community_latitude, development.community_longitude) && (
+              <div className="qp-coords qp-coords--left">
+                {formatCoords(development.community_latitude, development.community_longitude)}
+              </div>
+            )}
           </div>
         </div>
       </HeroGallery>
@@ -368,40 +374,26 @@ export default async function DevelopmentShow({ params }: Props) {
 
       {/* 10. RELATED PROJECTS */}
       {relatedDevelopments.length > 0 && (
-        <section style={{ padding: "0 0 56px" }}>
+        <section className="qp-rel">
           <div className="qp-pd-main">
-            <h2 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 22, color: "#11203A", margin: "0 0 26px" }}>
-              Related Projects
-            </h2>
+            <h2 className="qp-rel-title">Related projects</h2>
             <div className="qp-related-grid">
               {relatedDevelopments.map((related, i) => (
-                <Link
-                  href={`/buy/${related.slug}`}
-                  key={related.id}
-                  style={{
-                    display: "block",
-                    background: "#fff",
-                    borderRadius: 4,
-                    overflow: "hidden",
-                    boxShadow: "0 2px 14px rgba(11,29,58,.07)",
-                    textDecoration: "none",
-                  }}
-                >
-                  <div style={{ height: 160, overflow: "hidden" }}>
+                <Link href={`/buy/${related.slug}`} key={related.id} className="qp-rel-card">
+                  <div className="qp-rel-img">
                     <img
                       {...(relatedOffset + i >= 3 ? ({ loading: "lazy", decoding: "async" } as const) : {})}
                       src={truthy(related.main_image) ? asset(related.main_image) : PLACEHOLDER}
                       alt={related.title}
-                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
                     />
                   </div>
-                  <div style={{ padding: "16px 18px" }}>
-                    <h4 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 16, color: "#1B2538", margin: "0 0 6px" }}>
-                      {related.title}
-                    </h4>
-                    {truthy(related.community_name) && (
-                      <p style={{ fontSize: 12, color: "#5B6678", margin: 0 }}>{related.community_name}</p>
-                    )}
+                  <div className="qp-rel-body">
+                    <span className="qp-rel-no">{String(i + 1).padStart(2, "0")}</span>
+                    <h4>{related.title}</h4>
+                    {truthy(related.community_name) && <p>{related.community_name}</p>}
+                    <span className="qp-rel-arrow" aria-hidden="true">
+                      →
+                    </span>
                   </div>
                 </Link>
               ))}

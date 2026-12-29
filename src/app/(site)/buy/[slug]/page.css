@@ -147,7 +147,40 @@
 }
 
 /* 10. Related Projects */
-.qp-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.qp-related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.qp-rel { padding: 72px 0 clamp(72px, 8vw, 120px); border-top: 1px solid #e6dfcc; }
+.qp-rel-title {
+    margin: 0 0 40px; font-size: clamp(30px, 3.2vw, 44px); font-weight: 300; letter-spacing: -.025em;
+    line-height: 1.1; text-transform: none; color: #11203A;
+}
+.qp-rel-card {
+    display: block; position: relative; background: #fff; border: 1px solid #ece8dc; overflow: hidden;
+    color: inherit; text-decoration: none; transition: border-color .4s ease, box-shadow .4s ease, transform .4s ease;
+}
+.qp-rel-card:hover { border-color: #c8a965; box-shadow: 0 18px 40px rgba(11,29,58,.10); transform: translateY(-4px); }
+.qp-rel-img { position: relative; height: 240px; overflow: hidden; background: #e9e5d8; }
+.qp-rel-img img {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+    filter: saturate(.9) contrast(1.02); transition: transform .8s ease, filter .6s ease;
+}
+.qp-rel-card:hover .qp-rel-img img { transform: scale(1.05); filter: none; }
+/* Viewfinder corner marks close in on hover, as on the home page cards */
+.qp-rel-img::before {
+    content: ""; position: absolute; inset: 20px; z-index: 2; pointer-events: none; opacity: 0;
+    transition: opacity .5s ease, inset .5s ease;
+    background:
+        linear-gradient(#fff, #fff) top left / 20px 1px no-repeat, linear-gradient(#fff, #fff) top left / 1px 20px no-repeat,
+        linear-gradient(#fff, #fff) top right / 20px 1px no-repeat, linear-gradient(#fff, #fff) top right / 1px 20px no-repeat,
+        linear-gradient(#fff, #fff) bottom left / 20px 1px no-repeat, linear-gradient(#fff, #fff) bottom left / 1px 20px no-repeat,
+        linear-gradient(#fff, #fff) bottom right / 20px 1px no-repeat, linear-gradient(#fff, #fff) bottom right / 1px 20px no-repeat;
+}
+.qp-rel-card:hover .qp-rel-img::before { opacity: .95; inset: 10px; }
+.qp-rel-body { position: relative; padding: 26px 56px 30px 28px; }
+.qp-rel-no { display: block; margin-bottom: 12px; font-size: 12px; font-weight: 600; letter-spacing: .3em; color: #8a6d2f; font-variant-numeric: tabular-nums; }
+.qp-rel-body h4 { margin: 0 0 10px; font-size: clamp(20px, 1.8vw, 24px); font-weight: 500; letter-spacing: -.01em; line-height: 1.25; text-transform: none; color: #11203A; }
+.qp-rel-body p { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #66707f; }
+.qp-rel-arrow { position: absolute; right: 28px; bottom: 30px; font-size: 22px; color: #8a6d2f; transition: transform .4s ease; }
+.qp-rel-card:hover .qp-rel-arrow { transform: translateX(6px); }
 
 /* 11. RERA Footer */
 .qp-rera-footer {
@@ -181,3 +214,62 @@ align-items: start;
     margin-bottom: 16px;
 }
 }
+
+/* ===========================================================
+   Project page: the site's flat, hairline system
+=========================================================== */
+.qp-pd-section p { font-size: 17px; line-height: 1.85; }
+
+/* Register your interest */
+.qp-pd-form-card {
+    background: #fff; border: 1px solid #ece8dc; border-top: 3px solid #C8A965; border-radius: 0;
+    padding: 36px 32px 34px; margin-bottom: 24px;
+}
+.qp-pd-form-card h3 {
+    margin: 0 0 26px; font-size: clamp(26px, 2.3vw, 32px); font-weight: 300; letter-spacing: -.02em;
+    line-height: 1.15; text-transform: none; color: #11203A;
+}
+.qp-pd-form-card .form-group { margin-bottom: 18px; }
+.qp-pd-form-card label { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #5B6678; margin-bottom: 8px; }
+.qp-pd-form-card .form-control {
+    min-height: 48px; border: 1px solid #d9d5ca; border-radius: 0; padding: 12px 14px; font-size: 15px;
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+.qp-pd-form-card .form-control:focus { outline: none; border-color: #C8A965; box-shadow: 0 0 0 3px rgba(200,169,101,.18); }
+.qp-pd-form-card textarea.form-control { min-height: 110px; }
+.qp-pd-checkbox { font-size: 14px; gap: 10px; margin-bottom: 22px; }
+.qp-pd-submit {
+    padding: 16px; font-size: 12px; letter-spacing: .18em; border-radius: 0;
+    transition: background .3s ease, color .3s ease;
+}
+.qp-pd-submit:hover { background: #C8A965; color: #11203A; }
+.qp-pd-contact-card { background: #fff; border: 1px solid #ece8dc; border-radius: 0; padding: 26px 28px; }
+.qp-pd-contact-card a { font-size: 16px; padding: 10px 0; }
+
+/* Payment plan */
+.qp-pp-table th { font-size: 11px; font-weight: 600; letter-spacing: .2em; padding: 12px 14px; border-bottom: 1px solid #C8A965; }
+.qp-pp-table td { font-size: 16px; padding: 18px 14px; border-bottom: 1px solid #e6dfcc; font-variant-numeric: tabular-nums; }
+.qp-pp-table th:last-child, .qp-pp-table td:last-child { text-align: right; }
+
+/* Location */
+.qp-landmarks li { font-size: 16px; padding: 16px 0; border-bottom: 1px solid #e6dfcc; }
+
+/* Quadrant's view callout */
+.qp-view-callout { border-radius: 0; border-left: 2px solid #C8A965; padding: 36px 40px; }
+.qp-view-callout .qp-view-label { letter-spacing: .26em; font-weight: 600; margin-bottom: 16px; }
+.qp-view-callout p { font-style: normal; font-weight: 300; font-size: clamp(20px, 2vw, 26px); line-height: 1.5; letter-spacing: -.01em; }
+
+/* Floor plans */
+.qp-fp-tab { border-radius: 0; letter-spacing: .14em; padding: 11px 20px; transition: background .3s ease, color .3s ease, border-color .3s ease; }
+.qp-fp-img { border-radius: 0; }
+.qp-fp-meta p { font-size: 15px; }
+.qp-fp-download { border-radius: 0; color: #8a6d2f; border-color: #8a6d2f; letter-spacing: .14em; }
+.qp-fp-download:hover { color: #11203A; border-color: #C8A965; }
+
+@media (max-width: 575px) {
+    .qp-pd-form-card { padding: 28px 22px; }
+    .qp-view-callout { padding: 28px 24px; }
+}
+.qp-pd-checkbox { align-items: center; }
+.qp-pd-checkbox input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: #11203A; flex: none; }
+.qp-pd-checkbox label, .qp-pd-form-card .qp-pd-checkbox label { margin: 0; font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; color: #3b4658; }

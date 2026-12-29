@@ -230,7 +230,7 @@ export default async function BrandedResidencePage({ params }: Props) {
                 <div className="new-p-detail-right" id="interest">
                   {/* Register Interest Form */}
                   <div className="list-from">
-                    <h3 className="mb-2">Register Your Interest</h3>
+                    <h3 className="mb-2">Register your interest</h3>
                     <InterestForm
                       ts={formTimestamp()}
                       source="branded_residence_detail"

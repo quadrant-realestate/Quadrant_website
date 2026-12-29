@@ -1,10 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // "Talk to an expert" bar in the bottom corner; the chevron folds it down to a round WhatsApp button.
+// It also folds itself once, when the visitor scrolls past the first screen, so it stops sitting on top of the
+// content. After that it only opens when the visitor taps the button.
 export function FloatingContact({ whatsapp, phone }: { whatsapp: string; phone: string }) {
   const [open, setOpen] = useState(true);
+  const autoFolded = useRef(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (autoFolded.current || window.scrollY < window.innerHeight) return;
+      autoFolded.current = true;
+      setOpen(false);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const waHref = `https://api.whatsapp.com/send/?phone=${whatsapp}&text&type=phone_number`;
   const telHref = `tel:${phone.replace(/\s/g, "")}`;
 

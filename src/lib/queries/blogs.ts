@@ -86,6 +86,8 @@ export const getBlogPost = cache((slug: string) =>
             }`,
     { slug },
     null,
+    // A failed lookup must not look like "no such post" (a 404 that gets cached and seen by Google).
+    { strict: true },
   ),
 );
 

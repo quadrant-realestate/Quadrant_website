@@ -1,3 +1,4 @@
+import { CookieSettingsLink } from "@/components/site/ConsentBanner";
 import { FloatingContact } from "@/components/site/FloatingContact";
 import Link from "@/components/site/Link";
 import { pick, OFFICE_LANDLINE, type Settings } from "@/lib/settings";
@@ -192,6 +193,12 @@ export function Footer({ settings }: { settings: Settings }) {
               <Link href="/terms" style={{ fontSize: 11, color: "#5B6678" }}>
                 Terms of Use
               </Link>
+              &nbsp;|&nbsp;
+              <Link href="/cookie-policy" style={{ fontSize: 11, color: "#5B6678" }}>
+                Cookie Policy
+              </Link>
+              &nbsp;|&nbsp;
+              <CookieSettingsLink />
             </p>
           </div>
         </div>

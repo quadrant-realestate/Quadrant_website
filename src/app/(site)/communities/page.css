@@ -28,3 +28,12 @@
     max-width: 620px;
     margin: 0 auto;
 }
+
+/* Community map section (the chart itself is styled in components/site/community-map.css) */
+.qp-cmap-section { padding: 72px 0 24px; }
+.qp-cmap-head { max-width: 640px; margin: 0 0 36px; }
+.qp-cmap-head h2 { margin: 14px 0 12px; font-size: clamp(30px, 3.6vw, 46px); font-weight: 300; letter-spacing: -0.025em; color: #11203a; }
+.qp-cmap-head p { margin: 0; font-size: 16px; line-height: 1.7; color: #5b6678; }
+@media (max-width: 767px) { .qp-cmap-section { padding: 48px 0 8px; } }
+.qp-cmap-head .qp-coords { text-shadow: none; color: #8a6d2f; }
+.qp-cmap-head h2 { text-transform: none; }

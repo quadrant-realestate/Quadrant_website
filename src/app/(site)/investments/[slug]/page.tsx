@@ -271,7 +271,7 @@ export default async function InvestmentPage({ params }: Props) {
                 <div className="new-p-detail-right" id="interest">
                   {/* Register Interest Form */}
                   <div className="list-from">
-                    <h3 className="mb-2">Register Your Interest</h3>
+                    <h3 className="mb-2">Register your interest</h3>
                     <InterestForm ts={formTimestamp()} source="investment_detail" notes={`Inquiry about: ${title}`} />
                   </div>
 

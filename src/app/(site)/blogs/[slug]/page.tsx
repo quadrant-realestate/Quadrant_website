@@ -133,19 +133,9 @@ export default async function BlogPostPage({ params }: Props) {
 
       {/* RELATED ARTICLES */}
       {post.related && post.related.length > 0 && (
-        <section style={{ padding: "56px 0" }}>
+        <section className="qp-ra">
           <div className="container">
-            <h2
-              style={{
-                fontFamily: "'Cormorant Garamond',serif",
-                fontSize: 20,
-                color: "#11203A",
-                textAlign: "center",
-                margin: "0 0 30px",
-              }}
-            >
-              Related Articles
-            </h2>
+            <h2 className="qp-ra-title">Related articles</h2>
             <div className="qp-related-grid">
               {post.related.map((related) => (
                 <Link href={`/blogs/${related.slug}`} className="qp-related-card" key={related.slug}>

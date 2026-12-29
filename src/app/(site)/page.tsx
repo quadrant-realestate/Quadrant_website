@@ -1,9 +1,14 @@
 import Link from "@/components/site/Link";
 import { BodyClass } from "@/components/site/BodyClass";
+import { Bearings } from "@/components/site/Bearings";
+import { Compass } from "@/components/site/Compass";
+import { ProjectGallery } from "@/components/site/ProjectGallery";
 import { ProjectStatusBadge } from "@/components/site/ProjectStatusBadge";
+import { formatCoords } from "@/lib/coords";
 import { numberFormat } from "@/lib/format";
 import { getCurrentProjects, HOME_CURRENT_PROJECTS } from "@/lib/queries/current-projects";
 import {
+  FALLBACK_COORDS,
   getFeaturedDevelopments,
   getPriorityCommunityRecords,
   PRIORITY_COMMUNITIES,
@@ -45,12 +50,16 @@ function year(value: string): string {
   return Number.isNaN(d.getTime()) ? value : String(d.getFullYear());
 }
 
-const why: React.CSSProperties = {
-  fontFamily: "'Cormorant Garamond',serif",
-  fontSize: 22,
-  fontWeight: 600,
-  color: "#11203A",
-};
+/** Chapter marker above each home section: a number, a hairline and a name. */
+function Chapter({ no, name, light = false }: { no: string; name: string; light?: boolean }) {
+  return (
+    <div className={`qp-chapter${light ? " qp-chapter--light" : ""}`}>
+      <span className="qp-chapter-no">{no}</span>
+      <span className="qp-chapter-line" />
+      <span className="qp-chapter-name">{name}</span>
+    </div>
+  );
+}
 
 export default async function HomePage() {
   const [featuredDevelopments, featuredOffPlanProjects, priorityCommunityRecords, currentProjects] =
@@ -89,8 +98,10 @@ export default async function HomePage() {
         <section className="qp-hero">
           {/* Hero video background — autoplay, loop, muted (required for autoplay), no controls */}
           <HeroVideo />
+          <Compass />
           <div className="qp-container qp-hero-inner">
             <div className="qp-hero-text">
+              <div className="qp-coords">25.2048° N · 55.2708° E · Dubai</div>
               <h1>Know where you stand.</h1>
               <div className="qp-eyebrow-rule"></div>
               <p>Dubai&apos;s finest off-plan and luxury residences — advised, never sold.</p>
@@ -107,22 +118,26 @@ export default async function HomePage() {
         </section>
 
         {/* SECTION 2 — POSITIONING STATEMENT */}
-        <section className="qp-section" style={{ padding: "48px 0", borderBottom: "1px solid #eef1f5" }}>
-          <div className="qp-container" style={{ maxWidth: 760, textAlign: "center" }}>
-            <p
-              style={{
-                fontFamily: "'Cormorant Garamond',serif",
-                fontSize: 20,
-                lineHeight: 1.7,
-                color: "#1B2538",
-                fontWeight: 400,
-                margin: 0,
-              }}
-            >
-              Quadrant Properties is a luxury real estate advisory built on two ideas: that the right home is the fixed
-              point of a life, and that you deserve counsel you can trust to find it. We specialise in Dubai off-plan —
-              the landmark developments shaping the city&apos;s future — and we advise rather than sell.
-            </p>
+        <section className="qp-section qp-fixed">
+          <div className="qp-container">
+            <Chapter no="01" name="The fixed point" />
+            <div className="qp-fixed-grid">
+              <div className="qp-fixed-def">
+                <div className="qp-fixed-word">Quadrant</div>
+                <div className="qp-fixed-pos">noun</div>
+                <p>The instrument explorers used to find where they stood.</p>
+              </div>
+              <div className="qp-fixed-body">
+                <p className="qp-fixed-lead">
+                  A luxury real estate advisory built on two ideas: that the right home is the <em>fixed point</em> of a
+                  life, and that you deserve counsel you can trust to find it.
+                </p>
+                <p className="qp-fixed-sub">
+                  We specialise in Dubai off-plan, the landmark developments shaping the city&apos;s future, and we advise
+                  rather than sell.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -131,7 +146,7 @@ export default async function HomePage() {
           <section className="qp-section">
             <div className="qp-container">
               <div className="qp-listings-head">
-                <h2>Current Projects</h2>
+                <h2>Current projects</h2>
                 <Link href="/buy#current-projects">View all projects →</Link>
               </div>
               <p className="qp-listings-sub">What our team is working on right now.</p>
@@ -167,17 +182,18 @@ export default async function HomePage() {
         )}
 
         {/* SECTION 3 — FEATURED OFF-PLAN PROJECTS (centrepiece, pulls from developments) */}
-        <section className="qp-section">
+        <section className="qp-section qp-gallery-section">
           <div className="qp-container">
+            <Chapter no="02" name="Projects" />
             <div className="qp-listings-head">
-              <h2>Featured Off-Plan Projects</h2>
+              <h2>Featured off&#8209;plan projects</h2>
               <Link href="/buy">View all projects →</Link>
             </div>
             <p className="qp-listings-sub">Hand-selected launches and landmark developments across Dubai.</p>
 
-            <div className="qp-listings-grid">
-              {featuredProjects.length > 0 ? (
-                featuredProjects.map((development, i) => (
+            {featuredProjects.length > 0 ? (
+              <ProjectGallery label="Featured off-plan projects">
+                {featuredProjects.map((development, i) => (
                   <Link
                     href={`/buy/${encodeURIComponent(development.slug ?? "")}`}
                     className="qp-listing-card"
@@ -214,74 +230,43 @@ export default async function HomePage() {
                       </div>
                     </div>
                   </Link>
-                ))
-              ) : (
-                <p style={{ gridColumn: "1/-1", textAlign: "center", color: "var(--qp-text-muted)" }}>
-                  No featured projects at the moment.
-                </p>
-              )}
-            </div>
+                ))}
+              </ProjectGallery>
+            ) : (
+              <p style={{ textAlign: "center", color: "var(--qp-text-muted)" }}>No featured projects at the moment.</p>
+            )}
           </div>
         </section>
 
         {/* SECTION 4 — WHY QUADRANT (The Four Bearings) */}
-        <section className="qp-section" style={{ paddingTop: 10 }}>
+        <section className="qp-section qp-bearings-section">
           <div className="qp-container">
-            <div className="qp-heading">
-              <div className="qp-eyebrow-rule"></div>
-              <h2>Why Quadrant</h2>
-            </div>
-
-            <div className="qp-why">
-              <div>
-                <div className="qp-why-icon" style={{ borderColor: "#C8A965" }}>
-                  <span style={why}>N</span>
-                </div>
-                <h4>Counsel</h4>
-                <p>We advise, we do not sell. Honest guidance, even when it costs us the deal.</p>
-              </div>
-
-              <div>
-                <div className="qp-why-icon">
-                  <span style={why}>E</span>
-                </div>
-                <h4>Craft</h4>
-                <p>We represent only property worthy of our name. Quality is the entry requirement.</p>
-              </div>
-
-              <div>
-                <div className="qp-why-icon">
-                  <span style={why}>S</span>
-                </div>
-                <h4>Custody</h4>
-                <p>Your interest is held above ours — long-term, confidential, protected.</p>
-              </div>
-
-              <div>
-                <div className="qp-why-icon" style={{ borderColor: "#C8A965", background: "#fffdf5" }}>
-                  <span style={{ ...why, color: "#C8A965" }}>W</span>
-                </div>
-                <h4 style={{ color: "#C8A965" }}>Consequence</h4>
-                <p>
-                  We pledge a portion of our profit, every year, to building permanent homes for underprivileged
-                  families around the world.
-                </p>
-              </div>
-            </div>
+            <Chapter no="03" name="Four bearings" light />
+            <h2 className="qp-bearings-title">Why Quadrant</h2>
+            <p className="qp-bearings-sub">
+              Every compass has four points. These are the four we steer by, and what we hold ourselves to.
+            </p>
+            <Bearings />
           </div>
         </section>
 
         {/* SECTION 5 — FEATURED COMMUNITIES (7 priority, fixed order) */}
-        <section className="qp-section qp-market" style={{ background: "#fff" }}>
+        <section className="qp-section qp-market qp-places" style={{ background: "#fff" }}>
           <div className="qp-container">
-            <div className="qp-heading">
-              <div className="qp-eyebrow-rule"></div>
-              <h2>Featured Communities</h2>
+            <Chapter no="04" name="Communities" />
+            <div className="qp-listings-head">
+              <h2>Where we advise</h2>
+              <Link href="/communities#map">See the chart →</Link>
             </div>
+            <p className="qp-listings-sub">Seven communities we know street by street, each placed by its coordinates.</p>
 
             <div className="qp-communities-grid">
               {PRIORITY_COMMUNITIES.map(([slug, name]) => {
                 const record = communityImages.get(slug);
+                const fallback = FALLBACK_COORDS[slug];
+                const coords =
+                  (record ? formatCoords(record.latitude, record.longitude) : null) ??
+                  (fallback ? formatCoords(fallback[0], fallback[1]) : null);
                 return (
                   <Link href={`/communities/${slug}`} className="qp-community-tile" key={slug}>
                     {record && record.image ? (
@@ -289,7 +274,10 @@ export default async function HomePage() {
                     ) : (
                       <img {...lazy()} src="/public/assets/img/placeholder.jpg" alt={name} />
                     )}
-                    <span>{name}</span>
+                    <span>
+                      {name}
+                      {coords && <small>{coords}</small>}
+                    </span>
                   </Link>
                 );
               })}
@@ -298,50 +286,59 @@ export default async function HomePage() {
         </section>
 
         {/* SECTION 6 — SERVICES SNAPSHOT (titles only — full detail on Services page) */}
-        <section className="qp-section qp-market">
+        <section className="qp-section qp-method">
           <div className="qp-container">
-            <div className="qp-heading">
-              <div className="qp-eyebrow-rule"></div>
-              <h2>How We Work</h2>
+            <Chapter no="05" name="Method" />
+            <div className="qp-listings-head">
+              <h2>How we work</h2>
+              <Link href="/services">All services →</Link>
             </div>
+            <p className="qp-listings-sub">One standard of care, across everything we do: advice first, always.</p>
 
-            <div className="qp-services-grid">
-              <div className="qp-service-card">
-                <h4>Off-Plan Advisory</h4>
-              </div>
-              <div className="qp-service-card">
-                <h4>Luxury Acquisition</h4>
-              </div>
-              <div className="qp-service-card">
-                <h4>Investment Guidance</h4>
-              </div>
-              <div className="qp-service-card">
-                <h4>Portfolio Stewardship</h4>
-              </div>
-            </div>
+            <ol className="qp-method-list">
+              {[
+                [
+                  "Off-Plan Advisory",
+                  "Independent guidance on Dubai's off-plan market, from launch access and developer assessment to payment plans and handover timelines.",
+                ],
+                [
+                  "Luxury Acquisition",
+                  "Sourcing and securing high-end residences with discretion. We represent your interest through negotiation, due diligence and closing.",
+                ],
+                [
+                  "Investment Guidance",
+                  "Data-led advice for buyers thinking in years, not months. We assess fundamentals, location and timing so your capital is placed with clarity.",
+                ],
+                [
+                  "Portfolio Stewardship",
+                  "Our relationship continues after the keys change hands: ongoing advice on holding, leasing and growing a property portfolio over time.",
+                ],
+              ].map(([title, text], i) => (
+                <li key={title}>
+                  <Link href="/services" className="qp-method-row">
+                    <span className="qp-method-no">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="qp-method-title">{title}</span>
+                    <span className="qp-method-text">{text}</span>
+                    <span className="qp-method-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
         {/* SECTION 8 — OUR STORY TEASER */}
-        <section style={{ background: "#11203A", padding: "60px 0", textAlign: "center" }}>
-          <div className="qp-container">
-            <p
-              style={{
-                fontFamily: "'Cormorant Garamond',serif",
-                fontSize: 22,
-                color: "#fff",
-                fontStyle: "italic",
-                margin: "0 0 24px",
-                maxWidth: 680,
-                marginLeft: "auto",
-                marginRight: "auto",
-                lineHeight: 1.6,
-              }}
-            >
+        <section className="qp-story">
+          <Compass />
+          <div className="qp-container qp-story-inner">
+            <div className="qp-coords">25.2048° N · 55.2708° E</div>
+            <p className="qp-story-quote">
               A quadrant is the instrument explorers used to find where they stood. We help you do the same.
             </p>
-            <Link href="/about" style={{ fontSize: 13, letterSpacing: ".5px", color: "#C8A965", fontWeight: 600 }}>
-              → Our Story
+            <Link href="/about" className="qp-story-link">
+              Our story →
             </Link>
           </div>
         </section>
@@ -349,15 +346,23 @@ export default async function HomePage() {
         {/* Sections 9 (Insights), Market Intelligence, Developer Partners and Founder were commented out in the Blade view. */}
 
         {/* SECTION 10 — ENQUIRY / LEAD BAND (before footer) */}
-        <section style={{ background: "#F4F5F7", padding: "64px 0", borderTop: "2px solid #C8A965" }}>
-          <div className="qp-container" style={{ textAlign: "center" }}>
-            <h2 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 28, color: "#11203A", margin: "0 0 12px" }}>
-              Considering a move, or an investment?
+        <section className="qp-begin">
+          <div className="qp-container">
+            <Chapter no="06" name="Begin" />
+            <h2 className="qp-begin-title">
+              Considering a move,
+              <br />
+              or an investment?
             </h2>
-            <p style={{ color: "#5B6678", fontSize: 15, margin: "0 0 28px" }}>Begin with a conversation — not a pitch.</p>
-            <Link href="/contact" className="qp-btn qp-btn-navy">
-              Speak with an Advisor
-            </Link>
+            <p className="qp-begin-sub">Begin with a conversation, not a pitch.</p>
+            <div className="qp-begin-actions">
+              <Link href="/contact" className="qp-btn qp-btn-navy">
+                Speak with an Advisor
+              </Link>
+              <Link href="/buy" className="qp-btn qp-btn-outline-navy">
+                Explore projects
+              </Link>
+            </div>
           </div>
         </section>
       </div>
